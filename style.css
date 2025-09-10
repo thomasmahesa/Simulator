@@ -1,0 +1,67 @@
+/* Tema gelap */
+body {
+  background-color: #121212;
+  color: #f1f1f1;
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+/* Header */
+header {
+  background-color: #1e1e1e;
+  padding: 20px;
+  text-align: center;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 2rem;
+}
+
+/* Kontainer */
+.container {
+  max-width: 600px;
+  margin: 40px auto;
+  padding: 20px;
+  background-color: #1e1e1e;
+  border-radius: 10px;
+  box-shadow: 0 0 10px #000;
+}
+
+/* Tombol */
+button, .btn {
+  display: inline-block;
+  background-color: #00aaff;
+  color: white;
+  padding: 10px 20px;
+  margin-top: 15px;
+  text-decoration: none;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+button:hover, .btn:hover {
+  background-color: #0088cc;
+}
+
+/* Form */
+label {
+  display: block;
+  margin: 15px  5px;
+}
+
+input, select {
+  width: calc(100% - 20px); /* Kurangi 20px supaya ada space kanan-kiri */
+  padding: 10px;
+  border: none;
+  border-radius: 6px;
+  margin-bottom: 15px;
+  margin-left: auto;
+  margin-right: auto;
+  display: block;            /* Supaya tetap rapi */
+  box-sizing: border-box;    /* Hitung padding ke dalam width */
+}
+

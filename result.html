@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Hasil Simulasi</title>
+  <link rel="stylesheet" href="style.css"> 
+</head>
+<body>
+  <!-- Bagian Header -->
+  <header>
+    <h1>Hasil Simulasi</h1>
+  </header>
+
+  <!-- Kontainer utama -->
+  <div class="container">
+    <!-- Hasil simulasi akan ditampilkan di sini oleh JavaScript -->
+    <div id="result">Memuat hasil simulasi...</div>
+
+    <!-- Tombol navigasi -->
+    <a href="strategy.html" class="btn">Ubah Strategi</a>
+    <a href="index.html" class="btn">Kembali ke Awal</a>
+  </div>
+
+  <!-- Script langsung ditulis di dalam file HTML -->
+  <script>
+    // Ambil parameter dari URL (contoh: result.html?laps=50&ban=soft)
+    const urlParams = new URLSearchParams(window.location.search);
+    const laps = parseInt(urlParams.get("laps")); // jumlah lap yang diinput user
+    const tireType = urlParams.get("ban");        // jenis ban yang dipilih user
+
+    // Data dasar daya tahan ban (berapa lap kira-kira bisa bertahan tiap ban)
+    const tireData = {
+      soft: 15,   // ban soft hanya tahan 15 lap
+      medium: 25, // ban medium sekitar 25 lap
+      hard: 35,   // ban hard lebih awet, bisa sampai 35 lap
+      wet: 25     // ban wet untuk kondisi hujan, sekitar 25 lap
+    };
+
+    // Cek apakah input valid (ada jumlah lap + jenis ban yang sesuai)
+    if (laps && tireType && tireData[tireType]) {
+      const tireLife = tireData[tireType];          // ambil daya tahan ban sesuai pilihan
+      const pitStops = Math.ceil(laps / tireLife) - 1; // hitung jumlah pit stop
+
+      // Berikan deskripsi sesuai jenis ban
+      let description = "";
+      if (tireType === "soft") {
+        description = "Ban Soft cepat tapi cepat habis. Cocok untuk strategi agresif.";
+      } else if (tireType === "medium") {
+        description = "Ban Medium seimbang antara kecepatan dan daya tahan.";
+      } else if (tireType === "hard") {
+        description = "Ban Hard lambat tapi tahan lama. Cocok untuk strategi hemat pit stop.";
+      } else if (tireType === "wet") {
+        description = "Ban Wet efektif saat hujan, kurang cocok di lintasan kering.";
+      }
+
+      // Tampilkan hasil simulasi di halaman
+      document.getElementById("result").innerHTML = `
+        <h3>Strategi Balapan:</h3>
+        <ul>
+          <li>Jumlah Lap: ${laps}</li>
+          <li>Jenis Ban: ${tireType.charAt(0).toUpperCase() + tireType.slice(1)}</li>
+          <li>Daya Tahan Ban: ~${tireLife} lap</li>
+          <li>Perkiraan Pit Stop: ${pitStops > 0 ? pitStops : 0} kali</li>
+          <li>Keterangan: ${description}</li>
+        </ul>
+      `;
+    } else {
+      // Jika input tidak valid, tampilkan pesan error
+      document.getElementById("result").innerHTML = "<p>Data input tidak valid.</p>";
+    }
+  </script>
+</body>
+</html>

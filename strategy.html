@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Pilih Strategi</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Pilih Strategi Balapan</h1>
+  </header>
+  <div class="container">
+    <form action="result.html" method="get">
+      <label for="laps">Jumlah Lap</label>
+      <input type="number" id="laps" name="laps" placeholder="Misalnya 50" required>
+
+      <label for="ban">Jenis Ban</label>
+      <select id="ban" name="ban" required>
+        <option value="soft">Soft</option>
+        <option value="medium">Medium</option>
+        <option value="hard">Hard</option>
+        <option value="wet">Wet</option>
+      </select>
+
+      <button type="submit">Simulasikan</button>
+    </form>
+   <a href="index.html" class="btn">Kembali</a>
+  </div>
+</body>
+</html>
